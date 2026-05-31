@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monvies - Launching Soon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    color:white;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:30px 20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+.logo{
+    font-size:3rem;
+    font-weight:700;
+    color:#ffcc00;
+    margin-bottom:10px;
+}
+
+.tagline{
+    font-size:1.2rem;
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+.launch{
+    font-size:2rem;
+    font-weight:700;
+    color:#ff5757;
+    margin-bottom:15px;
+}
+
+.description{
+    font-size:1rem;
+    line-height:1.8;
+    color:#e5e7eb;
+    margin-bottom:30px;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.box{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:15px;
+}
+
+.box h2{
+    font-size:1.8rem;
+    color:#ffcc00;
+}
+
+.box span{
+    font-size:0.9rem;
+    color:#ccc;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:50px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.telegram{
+    background:#0088cc;
+    color:white;
+}
+
+.watch{
+    background:#ffcc00;
+    color:black;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    opacity:0.9;
+}
+
+.footer{
+    margin-top:25px;
+    color:#bbb;
+    font-size:0.9rem;
+}
+
+@media(max-width:600px){
+
+.logo{
+    font-size:2.3rem;
+}
+
+.launch{
+    font-size:1.5rem;
+}
+
+.countdown{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.box h2{
+    font-size:1.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="logo">🎬 MONVIES</div>
+
+    <div class="tagline">Watch Movies • Earn Money</div>
+
+    <div class="launch">🚀 Launching Soon</div>
+
+    <div class="description">
+        Monvies is launching soon!<br><br>
+
+        You can earn money by watching movies on <b>Monvies.com</b>.
+        For now, collect your redeem codes from the official Telegram channel.
+
+        <br><br>
+
+        If you're here to watch movies, click the Watch Movie button below and enjoy movies for free right now.
+    </div>
+
+    <div class="countdown">
+        <div class="box">
+            <h2 id="days">10</h2>
+            <span>Days</span>
+        </div>
+
+        <div class="box">
+            <h2 id="hours">00</h2>
+            <span>Hours</span>
+        </div>
+
+        <div class="box">
+            <h2 id="minutes">00</h2>
+            <span>Minutes</span>
+        </div>
+
+        <div class="box">
+            <h2 id="seconds">00</h2>
+            <span>Seconds</span>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <a href="https://t.me/monviesofficial" class="btn telegram" target="_blank">
+            Join Telegram
+        </a>
+
+        <a href="https://sites.google.com/view/monvies/home" class="btn watch" target="_blank">
+            Watch Movie Free
+        </a>
+    </div>
+
+    <div class="footer">
+        © 2026 Monvies. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+
+// 10 Days Countdown
+const launchDate = new Date();
+launchDate.setDate(launchDate.getDate() + 10);
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = launchDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
